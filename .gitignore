@@ -1,0 +1,56 @@
+# --- Models and engines: large, rebuilt from scripts, tied to one GPU/TensorRT version
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.trt
+
+# --- Data, recordings and outputs
+data/
+datasets/
+runs/
+*.mp4
+*.avi
+*.mkv
+*.bag
+*.db3
+*.mcap
+
+# --- Disk images (contain Wi-Fi passwords, SSH keys, personal files)
+*.img
+*.img.gz
+*.part
+
+# --- Secrets and private notes (keep these outside the repo; this is a safety net)
+private/
+.env
+*.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*credentials*
+*.docx
+*.pdf
+
+# --- Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# --- C++ / CMake (from M1)
+build/
+install/
+log/
+cmake-build-*/
+compile_commands.json
+
+# --- Editors and OS
+.vscode/
+.idea/
+.DS_Store

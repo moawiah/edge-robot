@@ -1,0 +1,8 @@
+# Project-wide settings for Python tools. Only ruff (linter) for now.
+[tool.ruff]
+line-length = 100
+target-version = "py310"  # Python on the Jetson (Ubuntu 22.04)
+
+[tool.ruff.lint]
+# E/W: style errors and warnings, F: real bugs (unused names, undefined names), I: import order
+select = ["E", "W", "F", "I"]
