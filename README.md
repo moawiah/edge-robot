@@ -30,8 +30,8 @@ short video.
 
 | | Milestone | Folder | Status |
 | --- | --- | --- | --- |
-| M0 | Reset the base: setup, YOLO in a container, CI | [`benchmarks/m0`](benchmarks/m0) | In progress |
-| M1 | Modern C++ capture pipeline | [`capture`](capture) | Planned |
+| M0 | Reset the base: setup, YOLO in a container, CI | [`benchmarks/m0`](benchmarks/m0) | Done ([v0.0-m0](https://github.com/moawiah/edge-robot/releases/tag/v0.0-m0)) |
+| M1 | Modern C++ capture pipeline | [`capture`](capture) | In progress |
 | M2 | PyTorch training and a custom detector | [`perception`](perception) | Planned |
 | M3 | Multi-object tracking with a Kalman filter | [`tracking`](tracking) | Planned |
 | M4 | TensorRT in C++, INT8, profiling | [`perception`](perception), [`benchmarks`](benchmarks) | Planned |
