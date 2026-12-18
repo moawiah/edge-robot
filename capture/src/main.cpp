@@ -1,7 +1,9 @@
-#include <iostream>
-#include <opencv2/videoio.hpp>
+#include "capture/frame_stats.hpp"
+
 #include <chrono>
+#include <iostream>
 #include <opencv2/core.hpp>
+#include <opencv2/videoio.hpp>
 
 int main() {
     cv::VideoCapture cap(0, cv::CAP_V4L2);
@@ -15,26 +17,26 @@ int main() {
     cap.set(cv::CAP_PROP_FRAME_HEIGHT, 720);
     cap.set(cv::CAP_PROP_FPS, 30);
 
-    std::cout << "Width:  " << cap.get(cv::CAP_PROP_FRAME_WIDTH) << "\n"
-              << "Height: " << cap.get(cv::CAP_PROP_FRAME_HEIGHT) << "\n"
-              << "FPS:    " << cap.get(cv::CAP_PROP_FPS) << "\n";
-              
-              
+    const int frame_count = 300;  // 10 seconds at 30 fps
+    capture::FrameStats stats(1000.0 / 30.0);
     cv::Mat frame;
-    auto previous = std::chrono::steady_clock::now();
+    const auto start = std::chrono::steady_clock::now();
 
-    for (int i = 0; i < 100; ++i) {
+    for (int i = 0; i < frame_count; ++i) {
         if (!cap.read(frame)) {
             std::cerr << "Failed to read frame " << i << "\n";
             return 1;
         }
         const auto now = std::chrono::steady_clock::now();
-        const double interval_ms =
-            std::chrono::duration<double, std::milli>(now - previous).count();
-        previous = now;
-
-        std::cout << "frame " << i << "  " << frame.cols << "x" << frame.rows
-                  << "  interval " << interval_ms << " ms\n";
+        stats.add_frame(std::chrono::duration<double, std::milli>(now - start).count());
     }
+
+    std::cout << "Frames:        " << frame_count << "\n"
+              << "Intervals:     " << stats.interval_count() << "\n"
+              << "Mean interval: " << stats.mean_interval_ms() << " ms\n"
+              << "FPS:           " << stats.fps() << "\n"
+              << "Jitter:        " << stats.jitter_ms() << " ms\n"
+              << "Dropped:       " << stats.dropped_frames() << "\n"
+              << "Max Interval:  " << stats.max_interval_ms() << "\n";
     return 0;
 }
